@@ -10,6 +10,25 @@ A free, MIT-licensed website auditing toolkit with a command-line interface and 
 
 See [browser edition source and local instructions](web/README.md).
 
+## Automated quality gates
+
+Check a local HTML file without network access (Node.js 20+):
+
+```bash
+node web/cli.mjs examples/ci/example.html --min-score 80
+node web/cli.mjs examples/ci/example.html --json > audit.json
+```
+
+For a live, authorized URL, use the Python CLI:
+
+```bash
+python -m jm_web_audit https://example.com --max-links 0 --min-score 80 --json report.json
+```
+
+The optional threshold returns exit code 1 when the score is below the requested minimum (or unavailable in the Python CLI). The Python tool also returns 1 for failed checks. Invalid arguments or input errors return 2. The scores of the two engines are different heuristics, not interchangeable. Choose a threshold according to your own project rather than treating 80 as a compliance standard.
+
+See [the GitHub Actions example](examples/ci/README.md) and [versioned releases](https://github.com/jafarweb/jm-web-audit/releases).
+
 ## Quick start
 
 Python 3.10 or newer is required. Clone the repository, or download and extract a copy of the source.
@@ -65,6 +84,7 @@ This is **not** a penetration test, real-user performance measurement, accessibi
 
 ```bash
 python -m unittest discover -s tests -v
+node --test web/tests/*.test.mjs
 ```
 
 Tests use isolated loopback HTTP fixtures and include dashboard actions, form authorization, host and cross-origin checks, downloads, report retention and HTML escaping. GitHub Actions checks Python 3.10–3.14 and runs the browser edition tests with Node.js 22.

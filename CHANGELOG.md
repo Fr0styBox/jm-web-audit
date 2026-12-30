@@ -1,9 +1,12 @@
 # Changelog
 
-## Unreleased — public browser edition
+## 0.3.0
 - Browser-only HTML inspection with twelve weighted static checks, sample input, file opening, review filters and JSON export.
 - English and Arabic interface; no server-side URL fetching or execution of submitted markup.
-- Sixteen Node.js unit tests and CI coverage.
+- Offline Node.js CLI for auditing UTF-8 HTML files, JSON output and optional score thresholds without network access.
+- Optional minimum-score gate in the Python CLI, with reports still generated on failure.
+- Automated versioned GitHub releases after CI passes, with a Python wheel and source archives.
+- Expanded Python and Node.js test suites, a CI example and improved contribution instructions.
 
 ## 0.2.0
 - Local web dashboard with audit settings, finding filters, HTML and JSON downloads.

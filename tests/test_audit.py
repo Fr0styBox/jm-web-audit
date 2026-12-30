@@ -148,6 +148,24 @@ class AuditTests(unittest.TestCase):
             self.assertEqual(proc.returncode,0,proc.stderr)
             self.assertEqual(json.loads(js.read_text())["target"],self.url+"/")
             self.assertIn("JM Web Audit",html.read_text())
+    def test_cli_min_score(self):
+        score = audit(self.url, max_links=0).score
+        self.assertIsNotNone(score)
+        self.assertLess(score, 100)
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)/"report.json"
+            args = [sys.executable, "-m", "jm_web_audit", self.url, "--max-links", "0", "--json", str(output), "--min-score"]
+            equal = subprocess.run(args+[str(score)], capture_output=True, text=True)
+            self.assertEqual(equal.returncode, 0, equal.stderr)
+            below = subprocess.run(args+["100"], capture_output=True, text=True)
+            self.assertEqual(below.returncode, 1)
+            self.assertIn("minimum 100", below.stderr)
+            self.assertEqual(json.loads(output.read_text())["score"], score)
+    def test_cli_min_score_invalid(self):
+        proc = subprocess.run([sys.executable, "-m", "jm_web_audit", self.url, "--min-score", "101"], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("Minimum score", proc.stderr)
+        self.assertEqual(Fixture.requests, [])
     def test_cli_error(self):
         proc = subprocess.run([sys.executable,"-m","jm_web_audit",self.url+"/bad"],capture_output=True,text=True)
         self.assertEqual(proc.returncode,1)

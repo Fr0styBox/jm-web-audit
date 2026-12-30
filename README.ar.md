@@ -8,6 +8,23 @@
 
 [المصدر وطريقة التشغيل محلياً](web/README.md).
 
+## الفحص التلقائي قبل النشر
+
+لفحص ملف HTML محلي دون اتصال بالشبكة (يتطلب Node.js 20 أو أحدث):
+
+```bash
+node web/cli.mjs examples/ci/example.html --min-score 80
+node web/cli.mjs examples/ci/example.html --json > audit.json
+```
+
+لفحص رابط مصرح لك بفحصه باستخدام Python:
+
+```bash
+python -m jm_web_audit https://example.com --max-links 0 --min-score 80 --json report.json
+```
+
+الخيار `--min-score` اختياري، ويعيد رمز الخروج 1 عندما تكون الدرجة أقل من الحد المحدد (أو غير متاحة في أداة Python). هذا مفيد في اختبارات CI قبل النشر. الدرجات تقريبية وليست معياراً للامتثال، وتختلف بين الأداتين. [مثال GitHub Actions](examples/ci/README.md) · [الإصدارات](https://github.com/jafarweb/jm-web-audit/releases).
+
 ## واجهة الفحص المحلية
 
 نزّل ملفات المشروع وافتح الطرفية داخل المجلد، ثم شغّل:
@@ -46,6 +63,7 @@ python -m jm_web_audit https://example.com --max-links 0
 
 ```bash
 python -m unittest discover -s tests -v
+node --test web/tests/*.test.mjs
 ```
 
 راجع CONTRIBUTING.md للمساهمة وSECURITY.md للإبلاغ المسؤول عن المشكلات. المشروع بترخيص MIT.
