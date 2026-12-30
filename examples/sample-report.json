@@ -1,7 +1,7 @@
 {
-  "target": "http://127.0.0.1:33133/",
-  "final_url": "http://127.0.0.1:33133/",
-  "checked_at": "2026-12-29T23:22:52.262966+00:00",
+  "target": "http://127.0.0.1:39207/",
+  "final_url": "http://127.0.0.1:39207/",
+  "checked_at": "2026-12-30T00:26:48.068832+00:00",
   "checks": [
     {
       "id": "http",
@@ -21,7 +21,7 @@
       "id": "response_time",
       "status": "info",
       "title": "HTTP fetch time",
-      "detail": "4 ms for the sampled response. This is not a browser performance metric.",
+      "detail": "2 ms for the sampled response. This is not a browser performance metric.",
       "recommendation": ""
     },
     {
@@ -67,6 +67,20 @@
       "recommendation": ""
     },
     {
+      "id": "cache_control",
+      "status": "info",
+      "title": "Cache-Control",
+      "detail": "No Cache-Control header found. Appropriate caching depends on the response.",
+      "recommendation": ""
+    },
+    {
+      "id": "permissions_policy",
+      "status": "info",
+      "title": "Permissions-Policy",
+      "detail": "No Permissions-Policy header found. Review browser-feature permissions if relevant.",
+      "recommendation": ""
+    },
+    {
       "id": "title",
       "status": "pass",
       "title": "Document title",
@@ -109,6 +123,41 @@
       "recommendation": ""
     },
     {
+      "id": "heading_order",
+      "status": "pass",
+      "title": "Heading hierarchy",
+      "detail": "1 headings; 0 downward level skip(s).",
+      "recommendation": ""
+    },
+    {
+      "id": "form_labels",
+      "status": "info",
+      "title": "Form control naming",
+      "detail": "0 of 0 sampled form controls lack a recognized naming signal.",
+      "recommendation": ""
+    },
+    {
+      "id": "canonical",
+      "status": "info",
+      "title": "Canonical URL",
+      "detail": "No canonical declaration found; not always required.",
+      "recommendation": ""
+    },
+    {
+      "id": "robots",
+      "status": "info",
+      "title": "Indexing directives",
+      "detail": "No explicit robots directives found. Indexing must be verified separately.",
+      "recommendation": ""
+    },
+    {
+      "id": "social_preview",
+      "status": "info",
+      "title": "Social preview metadata",
+      "detail": "0/3 common Open Graph fields present (none).",
+      "recommendation": ""
+    },
+    {
       "id": "links",
       "status": "warn",
       "title": "Internal link sample",
@@ -118,32 +167,32 @@
   ],
   "links": [
     {
-      "url": "http://127.0.0.1:33133/ok",
+      "url": "http://127.0.0.1:39207/ok",
       "status": 200,
       "result": "reachable"
     },
     {
-      "url": "http://127.0.0.1:33133/missing",
+      "url": "http://127.0.0.1:39207/missing",
       "status": 404,
       "result": "broken"
     },
     {
-      "url": "http://127.0.0.1:33133/unknown",
+      "url": "http://127.0.0.1:39207/unknown",
       "status": 403,
       "result": "unverified"
     },
     {
-      "url": "http://127.0.0.1:33133/external-redirect",
+      "url": "http://127.0.0.1:39207/external-redirect",
       "status": 302,
       "result": "unverified"
     }
   ],
-  "score": 92,
+  "score": 93,
   "summary": {
-    "pass": 11,
+    "pass": 12,
     "warn": 2,
     "fail": 0,
-    "info": 2,
+    "info": 8,
     "skip": 1
   }
 }

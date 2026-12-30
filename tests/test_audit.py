@@ -8,7 +8,7 @@ import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from jm_web_audit.core import Audit, audit, normalize_url, fetch
+from jm_web_audit.core import Audit, Page, audit, normalize_url, fetch, resolve_http
 from jm_web_audit.report import render_html
 
 PAGE = b"""<!DOCTYPE html><html lang="en"><head>
@@ -44,6 +44,8 @@ class Fixture(BaseHTTPRequestHandler):
             self.wfile.write(b"x" * 4096)
         elif self.path == "/json":
             self.wfile.write(b"{}")
+        elif self.path == "/metadata":
+            self.wfile.write(b"""<html lang="en"><head><title>Form</title><link rel="canonical" href="/metadata"><meta name="robots" content="noindex"><meta property="og:title" content="Form"><link rel="canonical" href="javascript:alert(1)"></head><body><h1>Form</h1><h3>Details</h3><label for="email">Email</label><input id="email"><label>Search<input></label><input aria-label="Named"><input placeholder="Not a label"><input type="hidden"><a href="mailto:dev@example.com">Email</a><a href="http://[">Malformed</a></body></html>""")
         elif self.path == "/bad-html":
             self.wfile.write(b'<html><head><title>&lt;script&gt;bad&lt;/script&gt;</title></head><img src="x">')
         else:
@@ -109,6 +111,26 @@ class AuditTests(unittest.TestCase):
         self.assertIn("&lt;script&gt;bad&lt;/script&gt;", report)
         self.assertNotIn("<script>bad</script>", report)
         self.assertIn("Image alternative text",report)
+    def test_additional_metadata(self):
+        result = audit(self.url+"/metadata", max_links=12)
+        by_id = {c.id:c for c in result.checks}
+        self.assertEqual(by_id["heading_order"].status,"warn")
+        self.assertIn("1 downward",by_id["heading_order"].detail)
+        self.assertEqual(by_id["form_labels"].status,"warn")
+        self.assertIn("1 of 4",by_id["form_labels"].detail)
+        self.assertEqual(by_id["canonical"].status,"warn")
+        self.assertIn("noindex",by_id["robots"].detail)
+        self.assertIn("1/3",by_id["social_preview"].detail)
+        self.assertEqual(result.links,[])
+    def test_reference_resolution(self):
+        self.assertEqual(resolve_http("https://example.com/a", "/b"),"https://example.com/b")
+        self.assertIsNone(resolve_http("https://example.com", "javascript:alert(1)"))
+        self.assertIsNone(resolve_http("https://example.com", "http://["))
+    def test_form_names(self):
+        page = Page()
+        page.feed('<input id="field"><label for="field">Name</label><label><textarea></textarea></label><select aria-labelledby="x"></select><input placeholder="Name"><input type="submit"><input type="hidden"><input type="image" alt="Submit">')
+        self.assertEqual(len(page.controls),5)
+        self.assertEqual(page.unnamed_controls,1)
     def test_score(self):
         result = Audit("https://example.com")
         self.assertIsNone(result.score)

@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reproducible problem in JM Web Audit
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version and Python version
+      placeholder: "0.2.0 / Python 3.12"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Use a public example or local fixture. Remove sensitive URLs, credentials and customer data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

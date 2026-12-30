@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+- Local web dashboard with audit settings, finding filters, HTML and JSON downloads.
+- Loopback-only server, host and origin checks, a session form token, one active scan, and bounded report retention.
+- Canonical, indexing, Open Graph, cache and permissions-policy signals.
+- Heading hierarchy and form-control naming heuristics.
+- Safer handling of malformed HTML references and interrupted HTTP responses.
+- Expanded unit and end-to-end local HTTP tests, bilingual documentation and contribution issue forms.
+
 ## 0.1.0
 - Initial CLI with bounded HTTP/HTML checks and optional certificate expiry inspection.
 - JSON and standalone HTML reporting.
