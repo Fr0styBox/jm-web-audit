@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="Inspect HTML source for common SEO, accessibility, mobile and security issues. Private, local-first and open source.">
+ <meta name="color-scheme" content="dark light">
+ <title>JM Web Audit — HTML audit</title>
+ <link rel="stylesheet" href="./style.css">
+ <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header class="nav"><a class="brand" href="./"><span class="mark">JM</span><span>Web Audit</span></a><nav><a href="https://github.com/jafarweb/jm-web-audit">GitHub</a><button id="language" class="secondary" type="button">العربية</button></nav></header>
+<main>
+ <section class="intro"><div class="eyebrow" data-i18n="eyebrow">OPEN SOURCE · BROWSER TOOL</div><h1 data-i18n="heading">Better HTML starts here.</h1><p data-i18n="intro">Inspect your markup for common issues in accessibility, SEO, structure and security — without sending your source to a server.</p><div class="privacy"><span class="dot"></span><span data-i18n="privacy">Local processing · No account required</span></div></section>
+ <div class="workspace">
+  <section class="panel input-panel"><div class="panel-heading"><div><h2 data-i18n="source">HTML source</h2><p data-i18n="sourceHint">Paste page source or open an HTML file.</p></div><button type="button" id="sample" class="secondary" data-i18n="sample">Try example</button></div>
+  <label class="sr-only" for="source" data-i18n="source">HTML source</label>
+  <textarea id="source" dir="ltr" spellcheck="false" maxlength="1000000" placeholder="<!doctype html>"></textarea>
+  <div class="input-meta"><button id="upload" class="secondary" type="button" data-i18n="upload">Open HTML file</button><input type="file" id="file" accept=".html,.htm,text/html,text/plain" hidden><span id="length">0 / 1,000,000</span></div>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <button type="button" id="run" class="primary" data-i18n="run">Run HTML audit</button></section>
+  <section class="panel summary"><div class="panel-heading"><div><h2 data-i18n="results">Audit results</h2><p data-i18n="scoreHint">Weighted static-check score, not a certification.</p></div></div>
+  <div class="score-display"><div id="ring" class="ring" role="img" aria-label="No score yet"><div><strong id="score">—</strong><span>/ 100</span></div></div><div class="score-label"><h3 id="state" data-i18n="waiting">Ready to inspect</h3><p id="state-detail" data-i18n="waitingDetail">Run an audit to see your results.</p></div></div>
+  <div class="metrics"><div><span data-i18n="checks">Checks</span><strong id="checks">—</strong></div><div><span data-i18n="passed">Passed</span><strong id="passed">—</strong></div><div><span data-i18n="review">Review</span><strong id="review">—</strong></div></div>
+  <div class="actions"><button id="export" class="secondary" type="button" disabled data-i18n="export">Export JSON report</button><button id="clear" class="secondary" type="button" data-i18n="clear">Clear</button></div>
+  </section>
+ </div>
+ <section class="panel findings" id="findings" hidden><div class="panel-heading"><div><h2 data-i18n="findings">Findings</h2><p data-i18n="findingHint">Review the suggested improvements and verify them on your real site.</p></div><label><span class="sr-only" data-i18n="filter">Filter results</span><select id="filter"><option value="all" data-i18n="all">All checks</option><option value="review" data-i18n="reviewOnly">Needs review</option><option value="pass" data-i18n="passedOnly">Passed</option></select></label></div><div id="findings-list"></div></section>
+ <section class="limitations"><h2 data-i18n="limits">What this tool can check</h2><p data-i18n="limitsDetail">This tool analyzes the HTML you provide. It does not crawl sites, run scripts, measure actual loading speed, inspect HTTP headers or establish security or accessibility compliance. Results are heuristics; some checks may need manual review.</p></section>
+</main>
+<footer><span>JM Web Audit · MIT License</span><a href="https://github.com/jafarweb/jm-web-audit/issues" data-i18n="feedback">Report an issue</a></footer>
+</body>
+</html>

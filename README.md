@@ -4,6 +4,12 @@
 
 A free, MIT-licensed website auditing toolkit with a command-line interface and a local web dashboard. It uses Python's standard library and reviews the public HTTP and static HTML signals of websites you own or are authorized to inspect.
 
+## Public browser edition
+
+[Launch the free browser tool](https://jm-web-audit.sassyjellyfish32.chatgpt.site/) — paste or upload HTML and run 12 source-only checks without sending the source to a scanning server. The interface is available in English and Arabic; technical findings are in English. Export a JSON report, which may include the page title. This edition does not fetch website URLs or inspect live HTTP/TLS signals. Its weighted score differs from the Python tools.
+
+See [browser edition source and local instructions](web/README.md).
+
 ## Quick start
 
 Python 3.10 or newer is required. Clone the repository, or download and extract a copy of the source.
@@ -61,7 +67,7 @@ This is **not** a penetration test, real-user performance measurement, accessibi
 python -m unittest discover -s tests -v
 ```
 
-Tests use isolated loopback HTTP fixtures and include dashboard actions, form authorization, host and cross-origin checks, downloads, report retention and HTML escaping. GitHub Actions checks Python 3.10–3.14.
+Tests use isolated loopback HTTP fixtures and include dashboard actions, form authorization, host and cross-origin checks, downloads, report retention and HTML escaping. GitHub Actions checks Python 3.10–3.14 and runs the browser edition tests with Node.js 22.
 
 - [Arabic documentation](README.ar.md)
 - [Contributing](CONTRIBUTING.md)

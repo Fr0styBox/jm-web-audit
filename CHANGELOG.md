@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — public browser edition
+- Browser-only HTML inspection with twelve weighted static checks, sample input, file opening, review filters and JSON export.
+- English and Arabic interface; no server-side URL fetching or execution of submitted markup.
+- Sixteen Node.js unit tests and CI coverage.
+
 ## 0.2.0
 - Local web dashboard with audit settings, finding filters, HTML and JSON downloads.
 - Loopback-only server, host and origin checks, a session form token, one active scan, and bounded report retention.
