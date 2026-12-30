@@ -1,0 +1,149 @@
+{
+  "target": "http://127.0.0.1:33133/",
+  "final_url": "http://127.0.0.1:33133/",
+  "checked_at": "2026-12-29T23:22:52.262966+00:00",
+  "checks": [
+    {
+      "id": "http",
+      "status": "pass",
+      "title": "HTTP response",
+      "detail": "HTTP 200 from final URL.",
+      "recommendation": ""
+    },
+    {
+      "id": "https",
+      "status": "warn",
+      "title": "HTTPS transport",
+      "detail": "Final URL uses HTTP.",
+      "recommendation": "Enable HTTPS and redirect HTTP to HTTPS."
+    },
+    {
+      "id": "response_time",
+      "status": "info",
+      "title": "HTTP fetch time",
+      "detail": "4 ms for the sampled response. This is not a browser performance metric.",
+      "recommendation": ""
+    },
+    {
+      "id": "response_size",
+      "status": "info",
+      "title": "HTML/body bytes sampled",
+      "detail": "563 bytes",
+      "recommendation": ""
+    },
+    {
+      "id": "tls_expiry",
+      "status": "skip",
+      "title": "TLS certificate expiration",
+      "detail": "Final URL is not HTTPS.",
+      "recommendation": ""
+    },
+    {
+      "id": "csp",
+      "status": "pass",
+      "title": "Content-Security-Policy",
+      "detail": "Expected signal present; effectiveness was not validated.",
+      "recommendation": ""
+    },
+    {
+      "id": "nosniff",
+      "status": "pass",
+      "title": "X-Content-Type-Options",
+      "detail": "Expected signal present; effectiveness was not validated.",
+      "recommendation": ""
+    },
+    {
+      "id": "referrer",
+      "status": "pass",
+      "title": "Referrer-Policy",
+      "detail": "Expected signal present; effectiveness was not validated.",
+      "recommendation": ""
+    },
+    {
+      "id": "framing",
+      "status": "pass",
+      "title": "Framing protection",
+      "detail": "Expected signal present; effectiveness was not validated.",
+      "recommendation": ""
+    },
+    {
+      "id": "title",
+      "status": "pass",
+      "title": "Document title",
+      "detail": "Example site & tools",
+      "recommendation": ""
+    },
+    {
+      "id": "description",
+      "status": "pass",
+      "title": "Meta description",
+      "detail": "Meta description found.",
+      "recommendation": ""
+    },
+    {
+      "id": "viewport",
+      "status": "pass",
+      "title": "Mobile viewport",
+      "detail": "width=device-width, initial-scale=1",
+      "recommendation": ""
+    },
+    {
+      "id": "language",
+      "status": "pass",
+      "title": "Document language",
+      "detail": "en",
+      "recommendation": ""
+    },
+    {
+      "id": "heading",
+      "status": "pass",
+      "title": "Primary heading",
+      "detail": "1 H1 element(s) in the sampled HTML.",
+      "recommendation": ""
+    },
+    {
+      "id": "alt",
+      "status": "pass",
+      "title": "Image alternative text",
+      "detail": "0 of 1 images missing the alt attribute.",
+      "recommendation": ""
+    },
+    {
+      "id": "links",
+      "status": "warn",
+      "title": "Internal link sample",
+      "detail": "4 checked; 1 returned 404/410; 2 unverified.",
+      "recommendation": "Review sampled broken links and inaccessible responses."
+    }
+  ],
+  "links": [
+    {
+      "url": "http://127.0.0.1:33133/ok",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "http://127.0.0.1:33133/missing",
+      "status": 404,
+      "result": "broken"
+    },
+    {
+      "url": "http://127.0.0.1:33133/unknown",
+      "status": 403,
+      "result": "unverified"
+    },
+    {
+      "url": "http://127.0.0.1:33133/external-redirect",
+      "status": 302,
+      "result": "unverified"
+    }
+  ],
+  "score": 92,
+  "summary": {
+    "pass": 11,
+    "warn": 2,
+    "fail": 0,
+    "info": 2,
+    "skip": 1
+  }
+}
